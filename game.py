@@ -1,4 +1,4 @@
-print("||Welcome to the Number Guessing Name||")
+print("||Welcome to the Number Guessing Game||")
 print("\n")
 print("SELECT GAME LEVEL")
 print("\n")
@@ -19,8 +19,8 @@ def easy_level():
     num = random.randint(1,10)
 
 
-    count = 1
-    while count <=5:
+    count = 0
+    while count <5:
 
         count +=1
         
@@ -28,6 +28,7 @@ def easy_level():
 
         if(guess<=0 or guess>=11):
             print("Invalid input,input a number between 1 and 10")
+            continue
 
         if guess == num:
             print("you won!!,the correct number is:",num)
@@ -43,7 +44,74 @@ def easy_level():
             print("too low..")
     
     if guess!=num:
-        print("you lose!! actuall number is :",num," try again...")
+        print("you lose!! actuall number is :",num," better luck next time")
+
+def medium_level():   
+    
+    import random
+
+    print("Enter the guess between 1 and 50.")
+    print()
+    print("You have only 7 attempts to guess the correct number.")
+
+    num = random.randint(1,50)
+
+
+    count = 0
+    while count <7:
+
+        count +=1
+        
+        guess = int(input("enter your guess:"))
+
+        if(guess<=0 or guess>=51):
+            print("Invalid input,input a number between 1 and 50")
+            continue
+
+        if guess == num:
+            print("you won!!,the correct number is:",num)
+            print("attempts taken:",count)
+            break
+
+        if 1<=num - guess<=10 or 1<=guess - num<=10:
+            if 0<num - guess <= 10:
+                print("a little bit low")
+
+            else:
+                print("a little bit high")
+
+        if 10<num - guess<=20 or 10<guess - num <=20:
+            if 0<num - guess <=20:
+                print("close but lower")
+
+            else:
+                print("close but higher")
+
+        if 20<num - guess<=30 or 20<guess - num<=30:
+            if 0<num - guess<=30:
+                print("not even close,much lower")
+
+            else:
+                print("not even close,much higher")
+
+        if 30<num - guess<=40 or 30<guess - num<=40:
+            if 0<num - guess<=40:
+                print("too low...")
+        
+            else:
+                print("too high...")
+
+        if 40<num - guess<50 or 40<guess - num<50:
+                    if 0<num - guess<50:
+                        print("very much lower")
+                
+                    else:
+                        print("very much higher")
+        
+                    
+    if guess!=num:
+        print("you lose!! actuall number is :",num," better luck next time.")
+
 
 
 
@@ -54,7 +122,7 @@ while True:
             easy_level()
 
         case 2:
-            pass
+            medium_level()
 
         case 3:
             pass
@@ -63,6 +131,8 @@ while True:
             print("invalid input")
 
     play_again = input("do you want to play again?(yes/no):")
-    if play_again.lower() != "yess":
+    if play_again.lower() != "yes":
         print("thanks for playing..")
         break
+    else:
+        choice = int(input("enter your choice:"))
