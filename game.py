@@ -112,8 +112,71 @@ def medium_level():
     if guess!=num:
         print("you lose!! actuall number is :",num," better luck next time.")
 
+def hard_level():
+
+    import random
+
+    print("Enter the guess between 1 and 100.")
+    print()
+    print("You have only 10 attempts to guess the correct number.")
+
+    num = random.randint(1,100)
 
 
+    count = 0
+    while count <10:
+
+        count +=1
+        
+        guess = int(input("enter your guess:"))
+
+        if(guess<=0 or guess>=101):
+            print("Invalid input,input a number between 1 and 50")
+            continue
+
+        if guess == num:
+            print("you won!!,the correct number is:",num)
+            print("attempts taken:",count)
+            break
+
+        if 1<=num - guess<=20 or 1<=guess - num<=20:
+            if 0<num - guess <= 20:
+                print("a little bit low")
+
+            else:
+                print("a little bit high")
+
+        if 20<num - guess<=40 or 20<guess - num <=40:
+            if 0<num - guess <=40:
+                print("close but lower")
+
+            else:
+                print("close but higher")
+
+        if 40<num - guess<=60 or 40<guess - num<=60:
+            if 0<num - guess<=60:
+                print("not even close,much lower")
+
+            else:
+                print("not even close,much higher")
+
+        if 60<num - guess<=80 or 60<guess - num<=80:
+            if 0<num - guess<=80:
+                print("too low...")
+        
+            else:
+                print("too high...")
+
+        if 80<num - guess<100 or 80<guess - num<100:
+                    if 0<num - guess<100:
+                        print("very much lower")
+                
+                    else:
+                        print("very much higher")
+        
+                    
+    if guess!=num:
+        print("you lose!! actuall number is :",num," better luck next time.")
 
 
 while True:
@@ -125,7 +188,7 @@ while True:
             medium_level()
 
         case 3:
-            pass
+            hard_level()
         
         case _:
             print("invalid input")
