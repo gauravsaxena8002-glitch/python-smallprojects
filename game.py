@@ -22,7 +22,6 @@ def easy_level():
     count = 0
     while count <5:
 
-        count +=1
         
         guess = int(input("enter your guess:"))
 
@@ -30,6 +29,8 @@ def easy_level():
             print("Invalid input,input a number between 1 and 10")
             continue
 
+        count +=1
+        
         if guess == num:
             print("you won!!,the correct number is:",num)
             print("attempts taken:",count)
@@ -60,7 +61,6 @@ def medium_level():
     count = 0
     while count <7:
 
-        count +=1
         
         guess = int(input("enter your guess:"))
 
@@ -68,6 +68,8 @@ def medium_level():
             print("Invalid input,input a number between 1 and 50")
             continue
 
+        count +=1
+        
         if guess == num:
             print("you won!!,the correct number is:",num)
             print("attempts taken:",count)
@@ -126,14 +128,15 @@ def hard_level():
     count = 0
     while count <10:
 
-        count +=1
         
         guess = int(input("enter your guess:"))
 
         if(guess<=0 or guess>=101):
-            print("Invalid input,input a number between 1 and 50")
+            print("Invalid input,input a number between 1 and 100")
             continue
 
+        count +=1
+        
         if guess == num:
             print("you won!!,the correct number is:",num)
             print("attempts taken:",count)
