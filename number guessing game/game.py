@@ -132,7 +132,7 @@ def hard_level():
         guess = int(input("enter your guess:"))
 
         if(guess<=0 or guess>=101):
-            print("Invalid input,input a number between 1 and 100")
+            print("Invalid input,input a number between 1 and 0")
             continue
 
         count +=1
