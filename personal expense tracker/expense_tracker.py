@@ -26,28 +26,74 @@ def view_expense():
     print("        ALL EXPENSES        ")
     print("============================")
     for expense in expenses:
-        print("amount: Rs",expense["amount"])
-        print("category: Rs",expense["category"])
-        print("description: Rs",expense["description"])
+        print("amount: Rs ",expense["amount"])
+        print("category: ",expense["category"])
+        print("description: ",expense["description"])
         print()
     print("============================")
 
 def view_exp_catygory():
-    pass
+    category=input("Enter Category:")
+    found = False
+    print()
+    print("============================")
+    print("category:",category)
+    print("============================")
+    for expense in expenses:
+        if expense["category"]==category:
+            found = True
+            print("amount:",expense["amount"],"\ndescription:",expense["description"])
+    print("============================")
+    print()
 
+
+    if found == False:
+        print("No expense in this category")
+
+       
+        
+       
 def total_expense():
-    pass
+    total=0
+    for expense in expenses:
+        total+=expense["amount"]
+    print()
+    print("============================")
+    print( "Total Expense: Rs ",total)
+    print("============================")
+    print()
 
 def highest_expense():
 
-    pass
+    highest= expenses[0]["amount"]
+    for expense in expenses:
+        if expense["amount"]>highest:
+            highest=expense["amount"]
+
+    print()
+    print("============================")
+    print("Highest Expense:",highest)
+    print("============================")
+    print()
 
 def lowest_expense():
 
-    pass
+    lowest= expenses[0]["amount"]
+    for expense in expenses:
+         if expense["amount"]<lowest:
+             lowest=expense["amount"]
+    
+    print()
+    print("============================")
+    print("Lowest Expense:",lowest)
+    print("============================")
+    print()
 
 def del_expense():
-    pass
+
+    expenses.pop()
+    print(" All Expenses have been deleted")
+
 while True:
     choice = int(input("enter your choice:"))
     match choice:
@@ -66,7 +112,7 @@ while True:
         case 7:
             del_expense()
         case 8:
-            print("thanks!!")
+            print("thanks for using my expense tracker!!")
             break
         case _:
             print("Invalid Choice")
